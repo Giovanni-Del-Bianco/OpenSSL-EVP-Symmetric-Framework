@@ -1,7 +1,7 @@
 
 # Symmetric Cryptography Framework: Secure Data & File Handling via OpenSSL EVP
 
-> **University Project | Foundations Of Cybersecurity Laboratory** > **| MSc Cybersecurity**
+> **University Project | Foundations Of Cybersecurity Laboratory | MSc Cybersecurity**
 > A methodological deep dive into implementing industry-standard symmetric encryption using the OpenSSL Envelope (EVP) framework. This project transitions from basic in-memory string encryption to a robust, file-based secure storage system.
 
 | Info | Details |
@@ -42,8 +42,8 @@ A critical part of our analysis was choosing the correct mode of operation:
 * **CBC (Cipher Block Chaining):** Each plaintext block is XORed with the previous ciphertext block before being encrypted. This "chains" the data together.
 
 **CBC Mechanism Visualization:**
+```mermaid
 graph TD
-    %% Definizione degli stili
     classDef input fill:#d4e1f5,stroke:#2b579a,stroke-width:2px;
     classDef process fill:#fff2cc,stroke:#d6b656,stroke-width:2px;
     classDef output fill:#d5e8d4,stroke:#82b366,stroke-width:2px;
@@ -67,9 +67,7 @@ graph TD
         C2 -->|Continue Chaining| PN[Plaintext Block N]:::input
         PN -->|...| CN[Ciphertext Block N + Padding]:::output
     end
-
-    %% Nota esplicativa
-    Note[Each ciphertext block depends on all previous plaintext blocks]
+```
 
 *By using a unique, random IV for every operation, we ensure that the same file encrypted twice will result in two completely different ciphertexts.*
 
@@ -89,6 +87,7 @@ The second phase evolved into a production-ready CLI utility capable of handling
 * **Persistence Strategy:** Since CBC mode requires the exact same IV for decryption, we implemented a "Self-Contained File Format."
 
 **Encrypted File Structure (Binary Layout):**
+```mermaid
 graph LR
     %% Definizione degli stili
     classDef header fill:#f8cecc,stroke:#b85450,stroke-width:2px;
@@ -110,7 +109,7 @@ graph LR
 
     %% Chaining visuale del file
     IV --- DATA --- PAD
-
+```
 
 
 ## 🛡️ Security Engineering & Best Practices
@@ -138,8 +137,8 @@ This project is designed to be built on Linux-based systems (including WSL) with
 ### 📋 1. Clone the Repository
 First, clone the project to your local machine:
 ```bash
-git clone https://github.com/Giovanni-Del-Bianco/OpenSSL-Symmetric-Cryptography.git
-cd OpenSSL-Symmetric-Cryptography
+git clone https://github.com/Giovanni-Del-Bianco/OpenSSL-EVP-Symmetric-Framework.git
+cd OpenSSL-EVP-Symmetric-Framework
 ```
 
 ### 📋 2. Prerequisites
